@@ -6,9 +6,14 @@ Safety: patch-test a drop on the inner elbow and wait 24 hours before wearing; s
 MAX_CHARS = 800  # the gate accepts 1..800 characters
 
 
-def main():
+def entry_text():
     text = ENTRY.strip()
     assert 1 <= len(text) <= MAX_CHARS, "entry must fit the gate"
+    return text
+
+
+def main():
+    text = entry_text()
     out_dir = "/output"
     try:
         os.makedirs(out_dir, exist_ok=True)
